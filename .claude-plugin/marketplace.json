@@ -1,0 +1,6 @@
+{
+  "name": "holecheck",
+  "description": "Find, explain and fix the security holes in your JavaScript, TypeScript or Python app before you launch",
+  "owner": { "name": "HoleCheck contributors" },
+  "plugins": [{ "name": "holecheck", "source": "./", "description": "Find, explain and fix the security holes in your JavaScript, TypeScript or Python app before you launch" }]
+}

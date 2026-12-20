@@ -1,0 +1,8 @@
+<!doctype html>
+<title>Notes</title>
+{% for note in notes %}
+<article>
+  <h2>{{ note.author }}</h2>
+  <p>{{ note.body|safe }}</p>
+</article>
+{% endfor %}

@@ -1,0 +1,30 @@
+name: test
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run typecheck
+      # Includes a check that the committed scan.mjs matches the source.
+      - run: npm test
+  # The test tools need Node 22, but users only run the built scanner, which supports Node 20.
+  scanner-on-node-20:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: |
+          mkdir "$RUNNER_TEMP/app"
+          node scripts/make-fixture.mjs leaky-next-supabase "$RUNNER_TEMP/app"
+          node skills/check-app-security/scripts/scan.mjs "$RUNNER_TEMP/app" --offline > report.json
+          grep -q '"table-without-rls"' report.json
+          grep -q '"action-without-auth"' report.json

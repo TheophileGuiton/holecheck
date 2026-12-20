@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "holecheck",
+  "version": "0.1.0",
+  "description": "Find, explain and fix the security holes in your JavaScript, TypeScript or Python app before you launch",
+  "author": { "name": "HoleCheck contributors" },
+  "license": "MIT",
+  "keywords": ["security", "vulnerabilities", "nextjs", "supabase", "python", "fastapi", "flask", "django"]
+}

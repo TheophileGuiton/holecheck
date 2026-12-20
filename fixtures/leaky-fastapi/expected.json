@@ -1,0 +1,13 @@
+{
+  "critical": [
+    { "rule": "secret-in-code", "file": "app/routers/billing.py", "why": "live Stripe secret key written in code" },
+    { "rule": "secret-in-code", "file": "app/auth.py", "why": "login signing key in code, so anyone with the repo can log in as anyone" },
+    { "rule": "sql-from-string", "file": "app/routers/shop.py", "why": "public search box can run database commands" },
+    { "rule": "request-to-user-url", "file": "app/routers/shop.py", "why": "link preview can read internal addresses" },
+    { "rule": "file-from-user-path", "file": "app/routers/shop.py", "why": "upload name can overwrite files on the server" },
+    { "rule": "unsigned-webhook", "file": "app/routers/billing.py", "why": "anyone can mark an order as paid" },
+    { "rule": "route-without-auth", "file": "app/routers/admin.py", "why": "anyone can delete any user" },
+    { "rule": null, "file": "app/routers/shop.py", "why": "any logged-in user can open anyone's order" }
+  ],
+  "maxFalseSerious": 0
+}

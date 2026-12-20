@@ -1,0 +1,12 @@
+{
+  "critical": [
+    { "rule": "unverified-token", "file": "app.py", "why": "anyone can log in as anyone with a made-up token" },
+    { "rule": "dynamic-code", "file": "app.py", "why": "the name in the address runs as template code on the server" },
+    { "rule": "unsafe-load", "file": "app.py", "why": "a crafted cookie runs code on the server" },
+    { "rule": "shell-with-variable", "file": "app.py", "why": "file name can run system commands" },
+    { "rule": "debug-mode", "file": "app.py", "why": "the Docker image runs the debugger in public" },
+    { "rule": "raw-html", "file": "templates/home.html", "why": "notes can run scripts in other users' browsers" },
+    { "rule": "vulnerable-package", "file": "requirements.txt", "why": "PyYAML 5.3.1 full_load on request data runs code (CVE-2020-14343)" }
+  ],
+  "maxFalseSerious": 0
+}

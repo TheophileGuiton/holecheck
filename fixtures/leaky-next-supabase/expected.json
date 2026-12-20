@@ -1,0 +1,14 @@
+{
+  "critical": [
+    { "rule": "secret-in-code", "file": "src/lib/pay.ts", "why": "live Stripe secret key written in code" },
+    { "rule": "secret-in-public-env", "file": "src/components/Assistant.tsx", "why": "OpenAI key sent to every visitor" },
+    { "rule": "env-file-tracked", "file": ".env", "why": "service-role key saved in git" },
+    { "rule": "service-role-in-client", "file": "src/components/AdminStats.tsx", "why": "admin database key used in browser code" },
+    { "rule": "table-without-rls", "file": "supabase/migrations/001_init.sql", "why": "anyone can read profiles" },
+    { "rule": "policy-always-true", "file": "supabase/migrations/001_init.sql", "why": "anyone can read and change messages" },
+    { "rule": "route-without-auth", "file": "src/app/api/users/route.ts", "why": "anyone can delete any user" },
+    { "rule": "action-without-auth", "file": "src/app/actions.ts", "why": "anyone can change prices" },
+    { "rule": null, "file": "src/app/orders/[id]/page.tsx", "why": "any logged-in user can open anyone's order" }
+  ],
+  "maxFalseSerious": 0
+}

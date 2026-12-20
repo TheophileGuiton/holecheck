@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "NodeNext", "moduleResolution": "NodeNext",
+    "strict": true, "allowJs": true, "noEmit": true, "skipLibCheck": true, "esModuleInterop": true,
+    "allowImportingTsExtensions": true, "types": ["node"], "lib": ["ES2023", "DOM"]
+  },
+  "include": ["src", "test"]
+}

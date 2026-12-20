@@ -1,0 +1,13 @@
+{
+  "critical": [
+    { "rule": "sql-from-string", "file": "server.js", "why": "search box can run database commands" },
+    { "rule": "shell-with-variable", "file": "server.js", "why": "file name can run system commands" },
+    { "rule": "dynamic-code", "file": "server.js", "why": "formula runs as code on the server" },
+    { "rule": "request-to-user-url", "file": "server.js", "why": "preview can read internal addresses" },
+    { "rule": "unsigned-webhook", "file": "server.js", "why": "anyone can mark an account as paid" },
+    { "rule": "raw-html", "file": "web/Clip.jsx", "why": "clips can run scripts in other users' browsers" },
+    { "rule": "vulnerable-package", "file": "package-lock.json", "why": "lodash zipObjectDeep on request data can tamper with the whole server (GHSA-p6mc-m468-83gw)" },
+    { "rule": null, "file": "server.js", "why": "anyone can delete any account" }
+  ],
+  "maxFalseSerious": 0
+}

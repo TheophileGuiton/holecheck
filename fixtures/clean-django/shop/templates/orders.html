@@ -1,0 +1,1 @@
+<h1>Your orders</h1>{% for o in orders %}<p>{{ o.product.name }}</p><form method="post" action="/orders/{{ o.id }}/cancel/">{% csrf_token %}<button>Cancel</button></form>{% endfor %}
